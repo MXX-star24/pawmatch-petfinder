@@ -87,6 +87,11 @@ DEFAULTS = dict(PRESETS["🐶 Milo — playful puppy"])
 @st.cache_resource(show_spinner="Loading PawMatch model…")
 def load_predictor():
     from pawmatch_inference import PawMatchPredictor
+    for rel in (("models", "pawmatch_bundle.joblib"),
+                ("pawmatch_bundle.joblib",)):
+        path = os.path.join(HERE, *rel)
+        if os.path.exists(path):
+            return PawMatchPredictor.load(path)
     return PawMatchPredictor.load(
         os.path.join(HERE, "models", "pawmatch_bundle.joblib"))
 
