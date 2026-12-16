@@ -347,7 +347,7 @@ try:
     st.markdown('<div class="card"><h3>🤝 Brand 1:1 match</h3>'
                 f"<p>Donors pledged <b>${pledged:,.0f}</b> · brand match "
                 f"<b>${matched:,.0f}</b> · total <b>${total:,.0f}</b> of "
-                f"<b>${goal:,.0f}</b> goal ({total / goal:.0%})</p></div>",
+                f"<b>${goal:,.0f}</b> goal ({total / goal:.1%})</p></div>",
                 unsafe_allow_html=True)
     st.progress(total / goal if goal else 0)
     claimed = st.session_state.get("claimed", [])
